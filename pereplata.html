@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Пропонували дешевше, а договір отримала ОПТТОРГ-К — «Доступ. Медіа»</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100..900&amp;display=swap" rel="stylesheet">
 <style>
   :root{
     --ink:#1a1a1a; --muted:#666; --line:#e6e3dc; --bg:#fff; --soft:#f7f5f0;
@@ -11,7 +14,7 @@
   }
   *{box-sizing:border-box}
   html,body{margin:0;background:var(--bg);color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-family:Roboto,Arial,sans-serif;
     -webkit-text-size-adjust:100%}
   .wrap{max-width:720px;margin:0 auto;padding:16px 14px 18px}
   h1{font-size:22px;line-height:1.25;margin:0 0 6px}
@@ -30,8 +33,11 @@
   .list{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:1fr}
   @media (min-width:700px){ .list{grid-template-columns:1fr 1fr} }
   .card{border:1px solid var(--line);border-radius:14px;padding:12px 14px 12px;background:#fff;
-    transition:box-shadow .2s, transform .2s}
-  .card:hover{box-shadow:0 4px 16px rgba(0,0,0,.07);transform:translateY(-1px)}
+    transition:opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1), box-shadow .2s}
+  .card:hover{box-shadow:0 4px 16px rgba(0,0,0,.08)}
+  .anim .card:not(.in){opacity:0;transform:translateY(22px)}
+  .over{transition:transform .35s cubic-bezier(.3,1.6,.5,1) 1.15s}
+  .anim .card:not(.in) .over{transform:scale(.6)}
   .top{display:flex;align-items:center;gap:10px}
   .ico{flex:0 0 36px;height:36px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:19px}
   .ttl{flex:1 1 auto;min-width:0}
@@ -47,6 +53,7 @@
   .bar .g{left:0;background:var(--low);border-radius:7px 0 0 7px}
   .bar .r{background:repeating-linear-gradient(135deg,var(--opt) 0 6px,#de3a36 6px 12px);border-radius:0 7px 7px 0;transition-delay:.55s}
   .card:not(.in) .bar .g,.card:not(.in) .bar .r{width:0 !important}
+  .bar .g{transition-delay:.25s} .bar .r{transition-delay:.85s}
 
   .rows{display:grid;gap:4px;font-size:13.5px;line-height:1.4}
   .row{display:flex;gap:8px;align-items:baseline}
@@ -67,7 +74,7 @@
     .over .a{font-size:15px}
     .rows{font-size:13.5px}
   }
-  @media (prefers-reduced-motion:reduce){ .bar .g,.bar .r{transition:none} .card{transition:none} }
+  @media (prefers-reduced-motion:reduce){ .bar .g,.bar .r,.over{transition:none} .card{transition:none} }
 </style>
 </head>
 <body>
@@ -133,7 +140,7 @@
         '<div class="ico" aria-hidden="true">' + d.i + '</div>' +
         '<div class="ttl"><b>' + esc(d.p) + ', ' + d.y + '</b>' +
           '<a href="https://prozorro.gov.ua/tender/' + d.tid + '" target="_blank" rel="noopener">тендер у Prozorro ↗</a></div>' +
-        '<div class="over"><div class="a">+' + money(over) + '</div><div class="p">на ' + pct(over/d.lo) + ' дорожче</div></div>' +
+        '<div class="over"><div class="a" data-v="' + over + '">+' + money(over) + '</div><div class="p">на ' + pct(over/d.lo) + ' дорожче</div></div>' +
       '</div>' +
       '<div class="bar" role="img" aria-label="Найдешевша пропозиція ' + money(d.lo) + ', договір з ОПТТОРГ-К ' + money(d.opt) + '">' +
         '<span class="g" style="width:' + g.toFixed(2) + '%"></span>' +
@@ -149,17 +156,32 @@
 
   var cards = [].slice.call(document.querySelectorAll(".card"));
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function countUp(el){
+    var v = +el.getAttribute("data-v"), t0 = null, dur = 900;
+    function step(ts){
+      if (t0 === null) t0 = ts;
+      var k = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = "+" + money(v * e);
+      if (k < 1) requestAnimationFrame(step); else el.textContent = "+" + money(v);
+    }
+    requestAnimationFrame(step);
+  }
+  function show(c){
+    if (c.classList.contains("in")) return;
+    c.classList.add("in");
+    var a = c.querySelector(".over .a");
+    setTimeout(function(){ countUp(a); }, 850);
+  }
   if (reduce || !("IntersectionObserver" in window)) {
     cards.forEach(function(c){ c.classList.add("in"); });
   } else {
-    var fired = false;
+    document.getElementById("app").classList.add("anim");
     var io = new IntersectionObserver(function(es){
-      fired = true;
-      es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
-    }, {threshold:0.35});
+      es.forEach(function(e){ if (e.isIntersecting){ show(e.target); io.unobserve(e.target); } });
+    }, {threshold:0.3});
     cards.forEach(function(c){ io.observe(c); });
-    // safety: if the observer never reports anything, show all bars
-    setTimeout(function(){ if (!fired) cards.forEach(function(c){ c.classList.add("in"); }); }, 3000);
+    // safety net: if the observer is never able to report (very old browsers), show everything after 45 s
+    setTimeout(function(){ cards.forEach(function(c){ c.classList.add("in"); }); }, 45000);
   }
 
   function postHeight(){
