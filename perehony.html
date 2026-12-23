@@ -46,7 +46,7 @@
   <div class="controls">
     <button id="play" type="button" aria-label="Відтворити">▶ Відтворити</button>
     <label for="scrub" style="position:absolute;left:-9999px">Місяць</label>
-    <input id="scrub" type="range" min="0" step="0.01" value="0">
+    <input id="scrub" type="range" min="0" step="1" value="0">
     <span class="when" id="when"></span>
   </div>
   <div class="stage"><svg id="chart" role="img" aria-label="Анімований рейтинг постачальників продуктів за накопиченою сумою договорів"></svg></div>
@@ -196,10 +196,11 @@
   }
   function stop(){
     playing = false; if (rafId) cancelAnimationFrame(rafId); rafId = null;
+    var snapped = Math.round(T); if (snapped !== T){ T = snapped; draw(T); }
     if (T < N - 1){ playBtn.textContent = "▶ Відтворити"; playBtn.setAttribute("aria-label","Відтворити"); }
   }
   playBtn.addEventListener("click", function(){ playing ? stop() : start(); });
-  scrub.addEventListener("input", function(){ stop(); T = +scrub.value; draw(T); if (T >= N - 1){ playBtn.textContent = "↻ Ще раз"; } });
+  scrub.addEventListener("input", function(){ stop(); T = Math.round(+scrub.value); draw(T); if (T >= N - 1){ playBtn.textContent = "↻ Ще раз"; } });
 
   var rz = null;
   window.addEventListener("resize", function(){
