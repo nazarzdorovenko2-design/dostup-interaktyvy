@@ -35,7 +35,9 @@
   .axis text{font-size:11px;fill:#777}
   .lane-name{font-size:13px;font-weight:700}
   .bid-label{font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
-  .feed{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid var(--line);min-height:40px}
+  .log{margin-top:8px;height:250px;overflow-y:auto;border:1px solid var(--line);border-radius:6px;padding:0 12px 10px;background:#fff;scroll-behavior:smooth}
+  .feed{list-style:none;margin:0;padding:0}
+  .feed li.ph{color:var(--muted);border-bottom:0;animation:none}
   .feed li{font-size:14px;line-height:1.4;padding:7px 0;border-bottom:1px solid #eee;display:flex;gap:8px;align-items:baseline;
     animation:fadein .35s ease both}
   .feed .tag{flex:0 0 auto;font-size:11.5px;font-weight:700;color:#fff;border-radius:3px;padding:1px 6px;background:#999;white-space:nowrap}
@@ -43,7 +45,7 @@
   .feed .tag.riv{background:var(--rival)}
   .feed .tag.sys{background:#444}
   .feed .pass{color:var(--muted)}
-  .result{margin-top:12px;padding:12px 14px;background:var(--accent);border-radius:6px;font-size:15px;line-height:1.45;display:none}
+  .result{margin-top:10px;padding:12px 14px;background:var(--accent);border-radius:6px;font-size:15px;line-height:1.45;display:none}
   .result.show{display:block;animation:fadein .5s ease both}
   .foot{margin-top:14px;font-size:12.5px;color:var(--muted);line-height:1.45}
   .foot a{color:var(--muted)}
@@ -80,8 +82,10 @@
 
   <svg id="chart" viewBox="0 0 680 190" role="img" aria-label="Шкала ставок обох учасників відносно максимальної ціни"></svg>
 
-  <ol class="feed" id="feed" aria-live="polite"></ol>
-  <div class="result" id="result"></div>
+  <div class="log" id="log">
+    <ol class="feed" id="feed" aria-live="polite"></ol>
+    <div class="result" id="result"></div>
+  </div>
 
   <p class="foot">
     Шкала однакова для всіх 16 аукціонів: від максимальної ціни (очікуваної вартості) до −4%. Сірий відрізок на шкалі — один мінімальний крок пониження ціни, встановлений замовником. У кожному раунді першим ходить учасник із вищою ціною.<br>
@@ -219,11 +223,13 @@
     m.dot.classList.remove("pulse"); void m.dot.getBoundingClientRect(); m.dot.classList.add("pulse");
   }
 
+  function toBottom(){ var lg = $("log"); lg.scrollTop = lg.scrollHeight; }
   function addFeed(tagCls, tagTxt, html){
     var li = document.createElement("li");
     li.innerHTML = '<span class="tag ' + tagCls + '">' + tagTxt + '</span><span>' + html + '</span>';
+    var ph = feed.querySelector(".ph"); if (ph) ph.remove();
     feed.appendChild(li);
-    postHeight();
+    toBottom();
   }
   function updStats(){
     var a = state.a, best = Math.min(state.cur.O, state.cur[a.c]);
@@ -243,7 +249,7 @@
   function reset(){
     clearTimers();
     var a = DATA[+pick.value];
-    feed.innerHTML = ""; result.className = "result"; result.innerHTML = "";
+    feed.innerHTML = '<li class="ph">Натисніть «Запустити»: тут з\'являтимуться ходи учасників раунд за раундом.</li>'; result.className = "result"; result.innerHTML = "";
     state = {a:a, cur:{}, moved:{}, events:buildEvents(a), i:0};
     state.moved.O = 0; state.moved[a.c] = 0;
     $("meta").innerHTML = "Тендер <b>" + a.tid + "</b> · " + a.p + " · очікувана вартість <b>" + grn(a.ev) + "</b> · мінімальний крок <b>" + grn(a.ms) + "</b> (" + pct(a.ms/a.ev, 1) + ")";
@@ -291,7 +297,7 @@
         var dropR = first - rival;
         txt += "За весь аукціон " + NAMES[a.c] + " знизила ставку на " + grn(dropR) + " — це " + steps(dropR / a.ms) + ".";
       }
-      result.innerHTML = txt; result.className = "result show";
+      result.innerHTML = txt; result.className = "result show"; toBottom(); setTimeout(toBottom, 60);
       playBtn.textContent = "↻ Ще раз"; playBtn.disabled = false; skipBtn.disabled = true;
       postHeight();
     }
