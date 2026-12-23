@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пропонували дешевше, а договір отримала ОПТТОРГ-К — «Доступ. Медіа»</title>
+<style>
+  :root{
+    --ink:#1a1a1a; --muted:#666; --line:#e6e3dc; --bg:#fff; --soft:#f7f5f0;
+    --opt:#c71e1d; --opt-soft:#fdecea; --low:#9aa3ad; --low-soft:#eef1f4; --warn:#a85a00; --warn-soft:#fff1dc;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    -webkit-text-size-adjust:100%}
+  .wrap{max-width:720px;margin:0 auto;padding:16px 14px 18px}
+  h1{font-size:22px;line-height:1.25;margin:0 0 6px}
+  .dek{font-size:15px;line-height:1.45;color:#333;margin:0 0 14px}
+
+  .sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px}
+  .chip{background:var(--soft);border-radius:12px;padding:10px 12px}
+  .chip .v{font-size:22px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+  .chip .k{font-size:12.5px;color:#555;line-height:1.3;margin-top:3px}
+  .chip.red{background:var(--opt-soft)} .chip.red .v{color:var(--opt)}
+
+  .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:#444;margin:0 0 10px;align-items:center}
+  .legend i{display:inline-block;width:22px;height:10px;border-radius:5px;vertical-align:-1px;margin-right:6px}
+  .legend .l1 i{background:var(--low)} .legend .l2 i{background:var(--opt)}
+
+  .list{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:1fr}
+  @media (min-width:620px){ .list{grid-template-columns:1fr 1fr} }
+  .card{border:1px solid var(--line);border-radius:14px;padding:12px 14px 12px;background:#fff;
+    transition:box-shadow .2s, transform .2s}
+  .card:hover{box-shadow:0 4px 16px rgba(0,0,0,.07);transform:translateY(-1px)}
+  .top{display:flex;align-items:center;gap:10px}
+  .ico{flex:0 0 36px;height:36px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:19px}
+  .ttl{flex:1 1 auto;min-width:0}
+  .ttl b{font-size:16px;display:block;line-height:1.2}
+  .ttl a{font-size:12.5px;color:var(--muted);text-decoration:none;border-bottom:1px solid #ccc}
+  .ttl a:hover{color:var(--ink)}
+  .over{flex:0 0 auto;text-align:right;background:var(--opt-soft);color:var(--opt);border-radius:10px;padding:5px 10px;line-height:1.15}
+  .over .a{font-weight:800;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .over .p{font-size:11.5px;white-space:nowrap}
+
+  .bar{position:relative;height:14px;border-radius:7px;background:var(--soft);margin:10px 0 8px;overflow:hidden}
+  .bar .g,.bar .r{position:absolute;top:0;bottom:0;transition:width .7s cubic-bezier(.2,.7,.2,1)}
+  .bar .g{left:0;background:var(--low);border-radius:7px 0 0 7px}
+  .bar .r{background:repeating-linear-gradient(135deg,var(--opt) 0 6px,#de3a36 6px 12px);border-radius:0 7px 7px 0;transition-delay:.55s}
+  .card:not(.in) .bar .g,.card:not(.in) .bar .r{width:0 !important}
+
+  .rows{display:grid;gap:4px;font-size:13.5px;line-height:1.4}
+  .row{display:flex;gap:8px;align-items:baseline}
+  .dot{flex:0 0 10px;height:10px;border-radius:50%;margin-top:4px;align-self:flex-start}
+  .dot.g{background:var(--low)} .dot.r{background:var(--opt)}
+  .num{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .badge{display:inline-block;font-size:12px;font-weight:600;line-height:1.3;border-radius:999px;padding:2px 9px;margin-left:2px;white-space:normal}
+  .badge.nosign{background:var(--low-soft);color:#3d4752}
+  .badge.rej{background:var(--warn-soft);color:var(--warn)}
+
+  .foot{margin-top:14px;font-size:12.5px;color:var(--muted);line-height:1.45}
+  @media (max-width:480px){
+    h1{font-size:19px}
+    .sum{gap:6px} .chip{padding:8px 9px} .chip .v{font-size:18px} .chip .k{font-size:11.5px}
+    .card{padding:11px 11px}
+    .ico{flex-basis:32px;height:32px;font-size:17px}
+    .ttl b{font-size:15px}
+    .over .a{font-size:15px}
+    .rows{font-size:13.5px}
+  }
+  @media (prefers-reduced-motion:reduce){ .bar .g,.bar .r{transition:none} .card{transition:none} }
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <h1>Пропонували дешевше, а договір отримала ОПТТОРГ-К</h1>
+  <p class="dek">13 закупівель Управління освіти, у яких найдешевший учасник не підписав договір, відмовився від нього або його відхилили. Щоразу договір діставався ОПТТОРГ-К за вищою ціною.</p>
+
+  <div class="sum">
+    <div class="chip red"><div class="v" id="sTotal"></div><div class="k">на стільки дорожче обійшлися ці 13 договорів</div></div>
+    <div class="chip"><div class="v" id="sNo"></div><div class="k">з 13: переможець не підписав договір або відмовився</div></div>
+    <div class="chip"><div class="v" id="sRej"></div><div class="k">з 13: управління відхилило дешевшого учасника</div></div>
+  </div>
+
+  <div class="legend">
+    <span class="l1"><i></i>найдешевша пропозиція в закупівлі</span>
+    <span class="l2"><i></i>скільки заплатили більше, уклавши договір з ОПТТОРГ-К</span>
+  </div>
+
+  <ol class="list" id="list"></ol>
+
+  <p class="foot">
+    Повна смуга — ціна договору з ОПТТОРГ-К, кожна закупівля у своєму масштабі. «Дорожче» — різниця між найдешевшою пропозицією в закупівлі та ціною договору з ОПТТОРГ-К, з ПДВ. Відмова переможця чи відхилення учасника передбачені законом і самі по собі не свідчать про порушення.<br>
+    Джерело: Prozorro, розрахунки «Доступ. Медіа».
+  </p>
+</div>
+<script>
+(function(){
+  "use strict";
+  var DATA = [{"p":"Сир","y":"2024","i":"🧀","tid":"UA-2024-12-30-005469-a","lo":8449500,"opt":13200000,"who":["ТОВ МП «Мрія»"],"r":"nosign"},{"p":"Молоко","y":"2025","i":"🥛","tid":"UA-2025-12-25-008737-a","lo":2376011.88,"opt":3084015.42,"who":["ТОВ «Молочна компанія «Галичина»"],"r":"nosign"},{"p":"Соки","y":"2025","i":"🧃","tid":"UA-2025-12-25-006274-a","lo":3790000,"opt":4299000,"who":["ТОВ «Радішка»"],"r":"refuse"},{"p":"Сир","y":"2026","i":"🧀","tid":"UA-2026-05-22-002104-a","lo":6033000,"opt":6406450,"who":["ФОП Левченко Л. С.","ТОВ «Щедра Полтавщина»"],"r":"nosign"},{"p":"Кефір та інші молочні","y":"2025","i":"🥛","tid":"UA-2025-12-25-012689-a","lo":2140418.04,"opt":2435396,"who":["ДП «Лакталіс-Україна»"],"r":"nosign"},{"p":"Кефір та інші молочні","y":"2019","i":"🥛","tid":"UA-2019-12-03-002017-b","lo":1703000,"opt":1924000,"who":["ТОВ «ПІКОР ПЛЮС»"],"r":"rej_doc"},{"p":"М'ясо","y":"2024","i":"🥩","tid":"UA-2024-10-24-009629-a","lo":4420000,"opt":4636000,"who":["ФОП Стайоха О. О.","ТОВ «ПІКОР ПЛЮС»"],"r":"nosign"},{"p":"Молоко","y":"2026","i":"🥛","tid":"UA-2026-06-16-002160-a","lo":1584149.18,"opt":1773406.08,"who":["ДП «Лакталіс-Україна»"],"r":"nosign"},{"p":"Цукор","y":"2019","i":"🍬","tid":"UA-2019-12-21-000092-b","lo":1080000,"opt":1200000,"who":["ТОВ «Кіровоградхліб 2014»"],"r":"rej_doc"},{"p":"Крупи, борошно","y":"2026","i":"🌾","tid":"UA-2026-05-22-001014-a","lo":161280,"opt":193200,"who":["ТОВ «КОФКО»","ФОП Левченко Л. С."],"r":"nosign"},{"p":"Хліб","y":"2025","i":"🍞","tid":"UA-2025-12-24-017406-a","lo":3340396.8,"opt":3370000,"who":["ПП «Приватна агрофірма «МЮННТ»"],"r":"refuse"},{"p":"Крупи, борошно","y":"2025","i":"🌾","tid":"UA-2025-12-25-010876-a","lo":112500,"opt":130000,"who":["ТОВ «УКРВАЙТ»"],"r":"refuse"},{"p":"Овочеві консерви","y":"2020","i":"🥫","tid":"UA-2020-12-01-009450-b","lo":1910690,"opt":1926000,"who":["ФОП Кушнірук"],"r":"rej_sec"}];
+  var REASON = {
+    nosign: {cls:"nosign", one:"не підписав договір", many:"обидва не підписали договір"},
+    refuse: {cls:"nosign", one:"відмовився від договору", many:"обидва відмовилися"},
+    rej_doc:{cls:"rej", one:"відхилили: «не відповідає вимогам документації»"},
+    rej_sec:{cls:"rej", one:"відхилили: не надав забезпечення пропозиції"}
+  };
+  function trim(s){ return s.replace(/\.?0+$/, "").replace(".", ","); }
+  function money(n){
+    if (n >= 1e6) return trim((n/1e6).toFixed(2)) + " млн грн";
+    if (n >= 1e5) return Math.round(n/1e3) + " тис. грн";
+    return trim((n/1e3).toFixed(1)) + " тис. грн";
+  }
+  function pct(x){ var v = x*100; return (v < 10 ? trim(v.toFixed(1)) : Math.round(v)) + "%"; }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+
+  var rows = DATA.slice().sort(function(a,b){ return (b.opt-b.lo) - (a.opt-a.lo); });
+  var total = 0, nNo = 0, nRej = 0;
+  rows.forEach(function(d){ total += d.opt - d.lo; if (d.r.indexOf("rej") === 0) nRej++; else nNo++; });
+  document.getElementById("sTotal").textContent = "+" + trim((total/1e6).toFixed(1)) + " млн";
+  document.getElementById("sNo").textContent = nNo;
+  document.getElementById("sRej").textContent = nRej;
+
+  var list = document.getElementById("list");
+  rows.forEach(function(d){
+    var over = d.opt - d.lo, g = d.lo / d.opt * 100, rs = REASON[d.r];
+    var many = d.who.length > 1;
+    var who = many
+      ? "найменша з пропозицій " + d.who.map(esc).join(" і ")
+      : esc(d.who[0]);
+    var li = document.createElement("li");
+    li.className = "card";
+    li.innerHTML =
+      '<div class="top">' +
+        '<div class="ico" aria-hidden="true">' + d.i + '</div>' +
+        '<div class="ttl"><b>' + esc(d.p) + ', ' + d.y + '</b>' +
+          '<a href="https://prozorro.gov.ua/tender/' + d.tid + '" target="_blank" rel="noopener">тендер у Prozorro ↗</a></div>' +
+        '<div class="over"><div class="a">+' + money(over) + '</div><div class="p">на ' + pct(over/d.lo) + ' дорожче</div></div>' +
+      '</div>' +
+      '<div class="bar" role="img" aria-label="Найдешевша пропозиція ' + money(d.lo) + ', договір з ОПТТОРГ-К ' + money(d.opt) + '">' +
+        '<span class="g" style="width:' + g.toFixed(2) + '%"></span>' +
+        '<span class="r" style="left:' + g.toFixed(2) + '%;width:' + Math.max(100 - g, 0.8).toFixed(2) + '%"></span>' +
+      '</div>' +
+      '<div class="rows">' +
+        '<div class="row"><span class="dot g"></span><span><span class="num">' + money(d.lo) + '</span> — ' + who +
+          ' <span class="badge ' + rs.cls + '">' + (many && rs.many ? rs.many : rs.one) + '</span></span></div>' +
+        '<div class="row"><span class="dot r"></span><span><span class="num">' + money(d.opt) + '</span> — договір отримала <span class="num" style="font-weight:600">ОПТТОРГ&#8209;К</span></span></div>' +
+      '</div>';
+    list.appendChild(li);
+  });
+
+  var cards = [].slice.call(document.querySelectorAll(".card"));
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce || !("IntersectionObserver" in window)) {
+    cards.forEach(function(c){ c.classList.add("in"); });
+  } else {
+    var fired = false;
+    var io = new IntersectionObserver(function(es){
+      fired = true;
+      es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, {threshold:0.35});
+    cards.forEach(function(c){ io.observe(c); });
+    // safety: if the observer never reports anything, show all bars
+    setTimeout(function(){ if (!fired) cards.forEach(function(c){ c.classList.add("in"); }); }, 3000);
+  }
+
+  function postHeight(){
+    try {
+      var h = Math.ceil(document.documentElement.getBoundingClientRect().height);
+      if (window.parent && window.parent !== window) window.parent.postMessage({type:"dostup-embed-height", id:"overpay", height:h}, "*");
+    } catch(err){}
+  }
+  window.addEventListener("load", postHeight);
+  window.addEventListener("resize", postHeight);
+  postHeight();
+})();
+</script>
+</body>
+</html>
